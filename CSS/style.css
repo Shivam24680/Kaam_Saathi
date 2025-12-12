@@ -145,71 +145,67 @@ footer {
 /* ////////////////////////////////////////////// */
 
 /* ===== JOB SECTION ===== */
-.jobs {
-  padding: 50px 80px;
-  background: #fff;
-}
-
-.jobs h2 {
-  text-align: center;
-  font-size: 35px;
-  color: #b00000;
-  font-weight: 700;
-  margin-bottom: 30px;
-}
-
-/* GRID  */
-.jobs-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 25px;
-}
-
-/* JOB CARD DESIGN */
 .job-card {
   background: #ffffff;
   padding: 20px;
   border: 2px solid #b00000;
-  border-radius: 10px;
+  border-radius: 14px;
   transition: 0.3s;
   cursor: pointer;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 280px; /* Increased height for better layout */
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
 }
 
-.job-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0px 6px 18px rgba(176, 0, 0, 0.3);
+.job-card img.job-img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 15px;
 }
 
 .job-card h3 {
   color: #b00000;
-  font-size: 22px;
-  margin-bottom: 5px;
+  font-size: 20px;
+  text-align: center;
+  font-weight: 700;
+  min-height: 48px;
+  line-height: 1.2;
 }
 
 .job-card p {
-  margin: 3px 0;
-  color: #222;
+  margin: 4px 0;
+  color: #333;
   font-size: 16px;
+  text-align: center;
 }
 
-/* APPLY BUTTON */
 .job-card button {
   width: 100%;
-  background: #5bca2f;
+  background: #25c85b;
   border: none;
   color: white;
-  padding: 10px;
+  padding: 12px;
   border-radius: 8px;
   font-size: 17px;
   font-weight: 600;
   cursor: pointer;
-  margin-top: 10px;
-  transition: 0.2s;
+  margin-top: auto;
+  transition: 0.2s ease;
 }
 
 .job-card button:hover {
-  background: black;
+  background: #1a832f;
 }
+
+.job-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0px 10px 20px rgba(176, 0, 0, 0.25);
+}
+
 
 /* contact sections */
 /* ===== CONTACT SECTION MAIN STYLING ===== */
@@ -409,4 +405,126 @@ footer {
   height: 60px;
   object-fit: contain;
   margin-bottom: 8px;
+}
+
+/* ==========================
+   ABOUT PAGE - NEW MODERN UI  
+   ========================== */
+
+/* Fade-in on scroll */
+section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.8s ease;
+}
+section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== ABOUT TEXT ===== */
+.about {
+  width: 90%;
+  margin: auto;
+  padding: 40px 25px;
+  text-align: center;
+  background: linear-gradient(135deg, #b00000, #df3b3b);
+  color: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.about p {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+/* ===== MISSION SECTION ===== */
+.mission {
+  width: 90%;
+  margin: 40px auto;
+  background: white;
+  border-radius: 12px;
+  padding: 35px 25px;
+  text-align: center;
+  border: 2px solid #b00000;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+.mission h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #b00000;
+  margin-bottom: 20px;
+}
+.mission ul {
+  list-style: none;
+  padding: 0;
+}
+.mission ul li {
+  background: #fff5f5;
+  margin: 10px auto;
+  padding: 15px;
+  font-size: 18px;
+  border-radius: 10px;
+  width: 85%;
+  border-left: 5px solid #b00000;
+  transition: 0.3s;
+}
+.mission ul li:hover {
+  background: #ffe2e2;
+  transform: translateX(8px);
+}
+
+/* ===== FOUNDER SECTION ===== */
+.founder-message {
+  width: 90%;
+  margin: 40px auto;
+  padding: 35px 25px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 2px solid #b00000;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+.founder-message h2 {
+  color: #b00000;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+.founder-message p {
+  font-size: 19px;
+  line-height: 1.7;
+  max-width: 800px;
+  margin: auto;
+  color: #333;
+}
+
+/* ===== TIMELINE SECTION ===== */
+.timeline {
+  width: 90%;
+  margin: 40px auto;
+  padding: 30px;
+  text-align: center;
+}
+.timeline h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #b00000;
+  margin-bottom: 20px;
+}
+.timeline-item {
+  background: white;
+  padding: 15px 25px;
+  margin: 12px auto;
+  width: 80%;
+  border-left: 6px solid #b00000;
+  border-radius: 8px;
+  font-size: 19px;
+  text-align: left;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  transition: 0.3s;
+}
+.timeline-item:hover {
+  transform: translateX(8px);
+  background: #fff4f4;
 }
