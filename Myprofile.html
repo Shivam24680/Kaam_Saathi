@@ -6,7 +6,6 @@
   <title>My profile</title>
   <link rel="stylesheet" href="CSS/style.css">
   <link rel="stylesheet" href="menu.css">
-
 </head>
 <body>
   <!-- ===== HEADER ===== -->
@@ -19,6 +18,7 @@
     .then(response => response.text())
     .then(data => document.getElementById("header").innerHTML = data);
 </script>
+
 
   
 
@@ -44,11 +44,54 @@
 
     <button class="save-profile" data-key="saveProfile">Save Profile</button>
   </div>
+  <div id="toast" class="toast"></div>
+
 </section>
+</body>
 
 
 <!-- css fo this page only  -->
 <style>
+ .toast {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.7);
+  background: rgba(255, 0, 0, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 30px 40px;
+  border-radius: 20px;
+
+  /* Text */
+  color: #ff00ea;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+
+  /* Border + Glow */
+  border: 2px solid rgba(255, 0, 0, 0.35);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+
+  /* Animation */
+  opacity: 0;
+  transition: 0.4s ease-in-out;
+  z-index: 3000;
+  pointer-events: none;
+
+  /* Optional icon spacing */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+
+
     .profile-section {
   width: 80%;
   margin: 50px auto;
@@ -96,27 +139,42 @@
 
 <!-- ✅ JAVASCRIPT: PROFILE DATA -->
 <script>
-  // Save Profile Data to Local Storage
-  document.querySelector('.save-profile').addEventListener('click', function() {
-    const profileData = {
-      fullName: document.querySelector('.profile-box input:nth-of-type(1)').value,
-      skill: document.querySelector('.profile-box input:nth-of-type(2)').value,
-      experience: document.querySelector('.profile-box input:nth-of-type(3)').value,
-      location: document.querySelector('.profile-box input:nth-of-type(4)').value,
-      phone: document.querySelector('.profile-box input:nth-of-type(5)').value,
-    };
-    localStorage.setItem('workerProfile', JSON.stringify(profileData));
-    alert('Profile Saved Successfully!');
-  });
+// Function to show toast message
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
 
-  // Load Profile Data from Local Storage
-  window.onload = function() {
-    const savedProfile = JSON.parse(localStorage.getItem('workerProfile'));
-    if (savedProfile) {
-      document.querySelector('.profile-box input:nth-of-type(1)').value = savedProfile.fullName;
-      document.querySelector('.profile-box input:nth-of-type(2)').value = savedProfile.skill;
-      document.querySelector('.profile-box input:nth-of-type(3)').value = savedProfile.experience;
-      document.querySelector('.profile-box input:nth-of-type(4)').value = savedProfile.location;
-      document.querySelector('.profile-box input:nth-of-type(5)').value = savedProfile.phone;
-    }
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 1600);
+}
+
+// Save Profile Data
+document.querySelector('.save-profile').addEventListener('click', function() {
+  const profileData = {
+    fullName: document.querySelector('.profile-box input:nth-of-type(1)').value,
+    skill: document.querySelector('.profile-box input:nth-of-type(2)').value,
+    experience: document.querySelector('.profile-box input:nth-of-type(3)').value,
+    location: document.querySelector('.profile-box input:nth-of-type(4)').value,
+    phone: document.querySelector('.profile-box input:nth-of-type(5)').value,
   };
+
+  localStorage.setItem('workerProfile', JSON.stringify(profileData));
+
+  // 🔥 Show toast message
+  showToast("Profile Saved Successfully!");
+});
+
+// Load existing profile data
+window.onload = function() {
+  const savedProfile = JSON.parse(localStorage.getItem('workerProfile'));
+  if (savedProfile) {
+    document.querySelector('.profile-box input:nth-of-type(1)').value = savedProfile.fullName;
+    document.querySelector('.profile-box input:nth-of-type(2)').value = savedProfile.skill;
+    document.querySelector('.profile-box input:nth-of-type(3)').value = savedProfile.experience;
+    document.querySelector('.profile-box input:nth-of-type(4)').value = savedProfile.location;
+    document.querySelector('.profile-box input:nth-of-type(5)').value = savedProfile.phone;
+  }
+};
+</script>
